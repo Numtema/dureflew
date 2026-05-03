@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-background: var(--background);
+  --color-background-2: var(--background-2);
+  --color-surface: var(--surface);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-glass: var(--glass);
+  --color-glass-elevated: var(--glass-elevated);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-muted: var(--on-surface-muted);
+  --color-primary: var(--primary);
+  --color-primary-bright: var(--primary-bright);
+  --color-primary-soft: var(--primary-soft);
+  --color-cognition: var(--cognition);
+  --color-cognition-soft: var(--cognition-soft);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-sandbox: var(--sandbox);
+
+  --font-sans: var(--font-inter);
+
+  --shadow-glass: var(--shadow-glass);
+  --shadow-glow: var(--shadow-glow);
+}
+
+@layer base {
+  :root {
+    /* Light Theme (Inspired by provided image) */
+    --background: #fdfcfc; /* Sidebar / Outer */
+    --background-2: #f3f4fa; /* Main Canvas */
+    --surface: #ffffff; /* Cards */
+    --surface-container-low: #f8fafc;
+    --surface-container: #f1f5f9;
+    --surface-container-high: #e2e8f0;
+    --glass: rgba(255, 255, 255, 0.7);
+    --glass-elevated: rgba(255, 255, 255, 0.9);
+    --border: rgba(0, 0, 0, 0.06);
+    --border-strong: rgba(0, 0, 0, 0.12);
+    --on-surface: #1e293b;
+    --on-surface-muted: #64748b;
+    --primary: #c084fc;       /* Purple from sidebar active state */
+    --primary-bright: #a855f7;
+    --primary-soft: rgba(192, 132, 252, 0.12);
+    --cognition: #ec4899;     /* Pinkish accents */
+    --cognition-soft: rgba(236, 72, 153, 0.12);
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --sandbox: #06b6d4;
+    
+    --shadow-glass: 0 24px 80px rgba(0,0,0,0.05);
+    --shadow-glow: 0 0 40px rgba(192,132,252,0.3);
+  }
+
+  .dark {
+    /* Dark Theme (Durable Glass OS specs) */
+    --background: #050816;
+    --background-2: #08111f;
+    --surface: #0b1326;
+    --surface-container-low: #111827;
+    --surface-container: #172033;
+    --surface-container-high: #1f2a44;
+    --glass: rgba(255, 255, 255, 0.04);
+    --glass-elevated: rgba(255, 255, 255, 0.08);
+    --border: rgba(255, 255, 255, 0.12);
+    --border-strong: rgba(96, 165, 250, 0.45);
+    --on-surface: #e5edff;
+    --on-surface-muted: #94a3b8;
+    --primary: #3b82f6;
+    --primary-bright: #60a5fa;
+    --primary-soft: rgba(59, 130, 246, 0.16);
+    --cognition: #8b5cf6;
+    --cognition-soft: rgba(139, 92, 246, 0.16);
+    --success: #34d399;
+    --warning: #fbbf24;
+    --danger: #fb7185;
+    --sandbox: #22d3ee;
+
+    --shadow-glass: 0 24px 80px rgba(0,0,0,0.35);
+    --shadow-glow: 0 0 40px rgba(59,130,246,0.18);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-on-surface font-sans antialiased transition-colors duration-300;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full hover:bg-on-surface-muted transition-colors;
+  }
+}
